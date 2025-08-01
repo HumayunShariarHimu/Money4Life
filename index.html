@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money For Life</title>
+<style>
+  body {
+    margin:0; padding:20px;
+    background: #0a0a0f;
+    color: #e0e0f0;
+    font-family: 'Segoe UI', sans-serif;
+    max-width: 650px;
+    margin: auto;
+  }
+  h1 {
+    text-align: center;
+    color: #00ffe7;
+    text-shadow: 0 0 10px #00ffe7, 0 0 20px #00ffe7;
+    margin-bottom: 10px;
+  }
+  p.desc {
+    text-align: center;
+    color: #aaa;
+    font-size: 1.05em;
+    margin-bottom: 25px;
+  }
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #84e0ff;
+  }
+  input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    background: #111118;
+    color: #eee;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-size: 1em;
+    transition: border 0.3s;
+  }
+  input:focus, select:focus {
+    border: 1px solid #00ffe7;
+    outline: none;
+  }
+  button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, #00ffe7, #0077ff);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px #00ffe7;
+    transition: background 0.3s;
+  }
+  button:hover {
+    background: linear-gradient(90deg, #0077ff, #00ffe7);
+  }
+  .result {
+    margin-top: 30px;
+    background: #13131a;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #00ffe7;
+  }
+  .result h2 {
+    color: #00ffe7;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .result h3 {
+    color: #3dc1ff;
+    margin: 10px 0 5px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 3px;
+  }
+  ul {
+    margin-top: 5px;
+    padding-left: 20px;
+  }
+  ul li {
+    margin-bottom: 5px;
+  }
+  .highlight {
+    color: #ffd166;
+    font-weight: 600;
+  }
+  .tip {
+    font-size: 0.95em;
+    color: #bbb;
+    margin-top: 10px;
+  }
+  @media(max-width:500px){
+    body{padding:15px;}
+  }
+</style>
+</head>
+<body>
+
+<h1>Money For Life</h1>
+<p class="desc">Artificial Intelligence Money Planning for Life Development</p>
+
+<label>আপনার বয়স</label>
+<input type="number" id="age" min="15" max="100" placeholder="আপনার বয়স লিখুন">
+
+<label>মাসিক আয় (৳)</label>
+<input type="number" id="income" min="0" placeholder="উদাহরণ: 25000">
+
+<label>বর্তমান জীবন পর্যায়</label>
+<select id="situation">
+  <option value="">-- নির্বাচন করুন --</option>
+  <option value="student">🎓 ছাত্র / পড়াশোনা</option>
+  <option value="earlyCareer">👨‍💼 কর্মজীবী শুরু</option>
+  <option value="familyStart">👨‍👩‍👧 পরিবার শুরু</option>
+  <option value="midAge">🧓 মধ্যবয়সী (৪৫-৬০)</option>
+  <option value="retired">👴 অবসর</option>
+</select>
+
+<button onclick="generatePlan()">📊 পরিকল্পনা</button>
+
+<div id="result" class="result" style="display:none;"></div>
+
+<script>
+function generatePlan(){
+  const age=+document.getElementById('age').value;
+  const income=+document.getElementById('income').value;
+  const situation=document.getElementById('situation').value;
+  const res=document.getElementById('result');
+  res.style.display='block';
+  
+  if(!age||!income||!situation){
+    res.innerHTML='<p style="color:#f88;">সব ফিল্ড পূরণ করুন!</p>'; return;
+  }
+
+  let desc='', tips='', months=3, dist={};
+
+  if(situation=='student'){
+    months=1;
+    dist={"প্রয়োজনীয়":50,"শিক্ষা":25,"বিনোদন":15,"সঞ্চয়":10};
+    desc="ছাত্র জীবনে ফোকাস থাকবে পড়াশোনা ও স্কিল ডেভেলপমেন্টে।";
+    tips="অপ্রয়োজনীয় খরচ কমাও, অনলাইন কোর্সে বিনিয়োগ করো।";
+  } else if(situation=='earlyCareer'){
+    months=3;
+    dist={"প্রয়োজনীয়":50,"সঞ্চয়+বিনিয়োগ":25,"পরিবার":10,"বিনোদন":10,"ঋণ":5};
+    desc="প্রথম চাকরির সময়েই সঞ্চয় অভ্যাস গড়ে তুলতে হবে।";
+    tips="অতিরিক্ত খরচ এড়িয়ে জরুরি তহবিল গড়ে তোলো।";
+  } else if(situation=='familyStart'){
+    months=6;
+    dist={"প্রয়োজনীয়":40,"সন্তান শিক্ষা":15,"সঞ্চয়+বিনিয়োগ":20,"ঋণ":15,"বিনোদন":10};
+    desc="পরিবার শুরু মানেই দায়িত্ব বেশি, তাই বড় Emergency Fund দরকার।";
+    tips="জীবনবিমা নাও, সন্তানের জন্য আলাদা সঞ্চয় শুরু করো।";
+  } else if(situation=='midAge'){
+    months=6;
+    dist={"প্রয়োজনীয়":40,"চিকিৎসা সঞ্চয়":20,"বিনিয়োগ":20,"ঋণ":10,"বিনোদন":10};
+    desc="মধ্যবয়সে স্বাস্থ্য ও অবসর প্ল্যানিং গুরুত্বপূর্ণ।";
+    tips="মেডিকেল ইন্স্যুরেন্স নাও, ঋণ কমাও।";
+  } else if(situation=='retired'){
+    months=12;
+    dist={"প্রয়োজনীয়":50,"চিকিৎসা":30,"পরিবার":10,"উত্তরাধিকার":10};
+    desc="অবসরে আয় সীমিত, চিকিৎসা ও পরিবারের দিকে মনোযোগ।";
+    tips="বড় ঝুঁকির বিনিয়োগ এড়িয়ে স্থির আয়ে মনোযোগ দাও।";
+  }
+
+  let needAmt=(dist["প্রয়োজনীয়"]||dist["প্রয়োজনীয় খরচ"]||0)/100*income;
+  let efund=(needAmt*months).toFixed(0);
+
+  let details='<ul>';
+  for(let k in dist){
+    let amt=(dist[k]/100*income).toFixed(0);
+    details+=`<li>${k}: ${dist[k]}% ≈ <span class="highlight">৳${amt}</span></li>`;
+  }
+  details+='</ul>';
+
+  res.innerHTML=`
+  <h2>📌 ফলাফল</h2>
+  <h3>বর্ণনা:</h3><p>${desc}</p>
+  <h3>জরুরি তহবিল:</h3><p>প্রয়োজনীয় খরচের ${months} মাস ≈ <span class="highlight">৳${efund}</span></p>
+  <h3>বণ্টন:</h3>${details}
+  <h3>মাসিক আয়:</h3><p>৳${income}</p>
+  <div class="tip">💡 টিপস: ${tips}</div>
+  `;
+}
+</script>
+
+</body>
+</html>
